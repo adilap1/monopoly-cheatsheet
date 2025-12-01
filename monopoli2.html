@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cheat Sheet Monopoli – Jual, Beli, Sewa, Gadai & Lelang</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #0b1120;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent2: #f97316;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --good: #22c55e;
+      --bad: #f97373;
+      --yellow-soft: rgba(250, 204, 21, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #020617 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 16px auto;
+      padding: 16px;
+    }
+
+    .sheet {
+      background: linear-gradient(145deg, #020617 0%, #020617 40%, #020617 100%);
+      border-radius: 18px;
+      padding: 18px 20px;
+      border: 1px solid #111827;
+      box-shadow:
+        0 0 0 1px rgba(15,23,42,0.9),
+        0 18px 45px rgba(0,0,0,0.8);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+    }
+
+    .title-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: conic-gradient(from 150deg, #22c55e, #38bdf8, #f97316, #22c55e);
+      padding: 2px;
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background: radial-gradient(circle at 30% 20%, #fef9c3 0, #e5e7eb 18%, #020617 58%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+    }
+
+    header .subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .tagline {
+      font-size: 0.8rem;
+      text-align: right;
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.12), transparent 55%);
+      border-radius: 12px;
+      padding: 10px 11px;
+      border: 1px solid rgba(148,163,184,0.2);
+      font-size: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(148,163,184,0.4);
+      color: var(--text-muted);
+    }
+
+    ul {
+      padding-left: 16px;
+      margin: 4px 0;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.35);
+      background: rgba(15,23,42,0.8);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .allowed,
+    .not-allowed {
+      font-size: 0.78rem;
+      border-radius: 10px;
+      padding: 6px 8px;
+      margin-top: 4px;
+    }
+
+    .allowed {
+      background: radial-gradient(circle at top left, rgba(34,197,94,0.25), transparent 60%);
+      border: 1px solid rgba(34,197,94,0.6);
+    }
+
+    .not-allowed {
+      background: radial-gradient(circle at top left, rgba(248,113,113,0.25), transparent 60%);
+      border: 1px solid rgba(248,113,113,0.7);
+    }
+
+    .allowed strong,
+    .not-allowed strong {
+      font-size: 0.8rem;
+    }
+
+    .highlight {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .note {
+      margin-top: 4px;
+      background: var(--yellow-soft);
+      border-radius: 8px;
+      padding: 4px 7px;
+      border: 1px solid rgba(250,204,21,0.6);
+      font-size: 0.78rem;
+    }
+
+    .note strong {
+      color: #facc15;
+    }
+
+    code {
+      background: rgba(15,23,42,0.9);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .mini-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .chip {
+      font-size: 0.7rem;
+      border-radius: 999px;
+      padding: 1px 6px;
+      background: rgba(15,23,42,0.7);
+      border: 1px dashed rgba(148,163,184,0.6);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .col-span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .tagline {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="sheet">
+    <header>
+      <div class="title-block">
+        <div class="logo">
+          <div class="logo-inner">🎲</div>
+        </div>
+        <div>
+          <h1>Cheat Sheet Monopoli</h1>
+          <div class="subtitle">Fokus: jual, beli, sewa, gadai, lelang & bangunan</div>
+        </div>
+      </div>
+      <div class="tagline">
+        Mode cepat & singkat<br>
+        <span style="font-size:0.75rem; color:var(--text-muted);">Letakkan di samping papan saat main</span>
+      </div>
+    </header>
+
+    <!-- GRID UTAMA -->
+    <div class="grid">
+      <!-- BELI PROPERTI -->
+      <div class="card">
+        <div class="section-tag">Dasar</div>
+        <h2>🏠 Beli Properti</h2>
+        <span class="pill">Trigger: mendarat di petak kosong</span>
+        <ul>
+          <li>Boleh membeli jika petak <span class="highlight">belum dimiliki siapa pun</span>.</li>
+          <li>Bayar ke bank sesuai harga di kartu judul properti.</li>
+          <li>Ambil kartu → jadi bukti kepemilikan.</li>
+        </ul>
+        <div class="note">
+          <strong>Jika menolak beli:</strong> properti <span class="highlight">langsung dilelang</span> ke semua pemain.
+        </div>
+        <div class="badge-row">
+          <span class="badge">💡 Tips: utamakan 1 set warna</span>
+          <span class="badge">📜 Kartu = bukti kepemilikan</span>
+        </div>
+      </div>
+
+      <!-- LELANG PROPERTI -->
+      <div class="card">
+        <div class="section-tag">Lelang</div>
+        <h2>🔔 Lelang Properti</h2>
+        <span class="pill">Terjadi saat pemain yang mendarat menolak beli</span>
+        <ul>
+          <li><span class="highlight">Semua pemain boleh ikut</span>, termasuk yang menolak beli.</li>
+          <li>Bank umumkan lelang, pemain menyebut harga tawaran bergantian.</li>
+          <li>Penawaran harus <span class="highlight">naik</span> dari tawaran sebelumnya.</li>
+          <li>Pemain boleh “pass” kapan saja dan keluar dari lelang.</li>
+          <li>Saat hanya tersisa 1 penawar:
+            <ul>
+              <li>Ia menang dan bayar sesuai tawaran terakhir.</li>
+              <li>Ia jadi pemilik baru properti tersebut.</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="allowed">
+          <strong>Boleh:</strong>
+          <ul>
+            <li>Penawaran mulai dari angka kecil (tidak harus harga kartu).</li>
+            <li>Pemain yang tadi menolak beli ikut lelang dan bahkan menang.</li>
+          </ul>
+        </div>
+        <div class="not-allowed">
+          <strong>Tidak boleh:</strong>
+          <ul>
+            <li>Menawar tapi tidak sanggup bayar jika menang.</li>
+            <li>Membatalkan hasil lelang setelah pemenang jelas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SEWA -->
+      <div class="card">
+        <div class="section-tag">Pendapatan</div>
+        <h2>💰 Sewa Properti</h2>
+        <span class="pill">Trigger: pemain lain mendarat di properti milikmu</span>
+        <ul>
+          <li>Sewa dasar sesuai angka di kartu.</li>
+          <li>Jika punya <span class="highlight">1 set warna lengkap</span> tanpa bangunan, sewa biasanya naik (cek kartu).</li>
+          <li>Dengan 1–4 rumah atau 1 hotel, sewa mengikuti tabel di kartu (jauh lebih mahal).</li>
+        </ul>
+        <div class="note">
+          <strong>Ingat:</strong> properti yang <span class="highlight">sedang digadaikan</span> tidak boleh menarik sewa.
+        </div>
+        <div class="badge-row">
+          <span class="badge">🏦 Sewa = sumber uang utama</span>
+          <span class="badge">📌 Cek tabel sewa di kartu</span>
+        </div>
+      </div>
+
+      <!-- BANGUN & JUAL -->
+      <div class="card">
+        <div class="section-tag">Bangunan</div>
+        <h2>🏗️ Rumah & Hotel</h2>
+        <span class="pill">Butuh: 1 set warna lengkap</span>
+        <div class="mini-layout">
+          <div>
+            <strong>Bangun:</strong>
+            <ul>
+              <li>Hanya di set warna yang kamu miliki lengkap.</li>
+              <li>Bangun <span class="highlight">merata</span> di satu set:
+                <ul>
+                  <li>Tidak boleh 3 rumah di satu petak, 0 di petak lainnya.</li>
+                </ul>
+              </li>
+              <li>4 rumah di 1 petak → bisa diganti 1 hotel.</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Jual ke Bank:</strong>
+            <ul>
+              <li>Dijual dengan harga <span class="highlight">½ biaya bangun</span>.</li>
+              <li>Yang dijual hanya bangunannya; <span class="highlight">tanah tetap milikmu</span>.</li>
+              <li>Jual juga harus merata dalam 1 set warna.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="allowed">
+          <strong>Boleh:</strong>
+          <ul>
+            <li>Menjual rumah/hotel saat butuh dana.</li>
+            <li>Melepas semua bangunan sebelum menggadaikan tanah.</li>
+          </ul>
+        </div>
+        <div class="not-allowed">
+          <strong>Tidak boleh:</strong>
+          <ul>
+            <li>Menggadaikan tanah yang masih ada rumah/hotel.</li>
+            <li>Membangun rumah secara tidak merata.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GADAI -->
+      <div class="card col-span-2">
+        <div class="section-tag">Darurat Dana</div>
+        <h2>📉 Gadai Properti</h2>
+        <span class="pill">Dipakai saat butuh uang cepat</span>
+        <div class="mini-layout">
+          <div>
+            <strong>1) Syarat & Cara Gadai</strong>
+            <ul>
+              <li>Properti harus <span class="highlight">tanpa bangunan</span>.</li>
+              <li>Jika ada rumah/hotel → jual ke bank dulu.</li>
+              <li>Lihat nilai gadai di kartu (misal <code>Mortgage: 200</code>).</li>
+              <li>Serahkan kartu ke bank (biasanya dibalik), terima uang sebesar nilai gadai.</li>
+            </ul>
+            <strong>2) Kondisi Saat Digadaikan</strong>
+            <ul>
+              <li>Tidak boleh menarik sewa.</li>
+              <li>Pemain lain yang mendarat di sana tidak perlu bayar apa pun.</li>
+            </ul>
+          </div>
+          <div>
+            <strong>3) Menebus Gadai</strong>
+            <ul>
+              <li>Bayar ke bank:
+                <ul>
+                  <li><span class="highlight">Nilai gadai + 10% bunga</span>.</li>
+                </ul>
+              </li>
+              <li>Setelah ditebus, kartu kembali ke pemain, sewa aktif lagi.</li>
+            </ul>
+            <strong>4) Jual Properti Digadaikan</strong>
+            <ul>
+              <li>Boleh dijual ke pemain lain meski masih digadaikan.</li>
+              <li>Pembeli boleh:
+                <ul>
+                  <li>Langsung menebus (gadai + 10%), atau</li>
+                  <li>Menunda tebusan (tetap tidak bisa tarik sewa).</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="chip-list">
+          <span class="chip">🚫 Tidak boleh sewa dari properti tergadai</span>
+          <span class="chip">🚧 Tidak bisa bangun rumah jika ada properti di set yang masih tergadai</span>
+        </div>
+      </div>
+
+      <!-- TRANSAKSI ANTAR PEMAIN -->
+      <div class="card col-span-2">
+        <div class="section-tag">Negosiasi</div>
+        <h2>🤝 Jual-Beli Antar Pemain</h2>
+        <span class="pill">Fleksibel & berdasarkan kesepakatan</span>
+        <ul>
+          <li>Boleh menjual / menukar properti antar pemain:
+            <ul>
+              <li>Uang ↔ properti</li>
+              <li>Properti ↔ properti</li>
+              <li>Uang + properti + kesepakatan lain (misal bebas sewa sementara)</li>
+            </ul>
+          </li>
+          <li>Harga dan syarat sepenuhnya tergantung kesepakatan, bukan aturan bank.</li>
+          <li>Properti digadaikan boleh ikut ditransaksikan; status gadai menempel ke propertinya.</li>
+        </ul>
+        <div class="allowed">
+          <strong>Boleh:</strong>
+          <ul>
+            <li>Membuat “deal kreatif” selama semua pihak setuju.</li>
+            <li>Menjual properti untuk menyelamatkan diri dari kebangkrutan (sebelum resmi bangkrut).</li>
+          </ul>
+        </div>
+        <div class="not-allowed">
+          <strong>Tidak boleh:</strong>
+          <ul>
+            <li>Memaksa pemain lain menerima transaksi.</li>
+            <li>Mengubah syarat transaksi setelah disepakati dan dieksekusi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- AKHIR PERMAINAN -->
+      <div class="card">
+        <div class="section-tag">Selesai</div>
+        <h2>🏁 Akhir Permainan</h2>
+        <ul>
+          <li>Pemain dinyatakan <span class="highlight">bangkrut</span> jika:
+            <ul>
+              <li>Tidak bisa membayar kewajiban (sewa/pajak/dll),</li>
+              <li>Meski sudah jual bangunan dan gadai properti.</li>
+            </ul>
+          </li>
+          <li>Permainan berakhir ketika hanya tersisa <span class="highlight">1 pemain</span> yang belum bangkrut.</li>
+          <li>Pemenang = pemain dengan kekayaan positif terakhir (uang + nilai aset).</li>
+        </ul>
+        <div class="note">
+          <strong>Mode cepat:</strong> batasi waktu bermain, lalu hitung total aset semua pemain; yang tertinggi jadi pemenang.
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div>Ringkasan aturan: jual • beli • sewa • gadai • lelang • bangunan</div>
+      <div>Tips: simpan set warna, jangan lupa cek status gadai sebelum tarik sewa</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
